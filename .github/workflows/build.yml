@@ -1,4 +1,4 @@
-name: Build DOOM3-iOS
+name: Build DOOM3-iOS (iOS 16)
 
 on:
   workflow_dispatch:
@@ -18,14 +18,18 @@ jobs:
       - name: Create dummy base folder for Xcode
         run: mkdir -p "$HOME/Library/Application Support/dhewm3/base"
 
-      - name: Build unsigned .app
+      - name: Build unsigned .app (Targeting iOS 16 arm64)
         run: |
           xcodebuild \
             -project DOOM3-iOS.xcodeproj \
             -scheme DOOM3-iOS \
             -configuration Release \
             -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
             -derivedDataPath build \
+            IPHONEOS_DEPLOYMENT_TARGET=16.0 \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=NO \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO \
@@ -35,10 +39,10 @@ jobs:
         run: |
           mkdir -p Payload
           cp -r build/Build/Products/Release-iphoneos/*.app Payload/
-          zip -r DOOM3-iOS.ipa Payload
+          zip -r DOOM3-iOS-16.ipa Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: DOOM3-iOS-IPA
-          path: DOOM3-iOS.ipa
+          name: DOOM3-iOS-16-IPA
+          path: DOOM3-iOS-16.ipa
