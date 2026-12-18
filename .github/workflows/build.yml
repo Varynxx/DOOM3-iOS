@@ -15,6 +15,9 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Create dummy base folder for Xcode
+        run: mkdir -p "$HOME/Library/Application Support/dhewm3/base"
+
       - name: Build unsigned .app
         run: |
           xcodebuild \
